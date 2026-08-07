@@ -1,0 +1,165 @@
+# --- Go (github/gitignore Go.gitignore) ---
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+
+# Dependency directories (uncomment to ignore)
+# vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
+.env
+
+# Project build output
+/bin/
+
+# --- Editors / IDEs ---
+# JetBrains (IntelliJ, GoLand, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+cmake-build-*/
+out/
+atlassian-ide-plugin.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+http-client.private.env.json
+
+# Visual Studio Code / Cursor (shared configs allowed)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+*.vsix
+
+# Vim / Neovim
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+[._]*.un~
+
+# Emacs
+*~
+\#*\#
+.\#*
+*.elc
+auto-save-list
+tramp
+.org-id-locations
+*_archive
+*_flymake.*
+flycheck_*.el
+.cask/
+.projectile
+.dir-locals.el
+*.~undo-tree~
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Other editors
+.zed/
+*.kate-swp
+.nova/
+
+# --- OS ---
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.fseventsd
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+__MACOSX/
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- AI agents (local state / history; shared rules left unignored) ---
+# Aider
+.aider.input.history
+.aider.chat.history.md
+.aider.llm.history
+.aider.tags.cache.v*
+
+# Claude Code
+.claude/*.local.json
+.claude/**/*.log
+CLAUDE.local.md
+
+# Gemini CLI
+gemini-debug.log
+.gemini-clipboard/
+
+# OpenAI Codex
+AGENTS.override.md
+
+# Continue / Cline / others (local caches)
+.continue/cache/
+.continue/sessions/
+.tabnine/
+
+.claude/
+.codex/
+.continue/
+.cursor/
+.gemini/
+.github/copilot-instructions.md
+.opencode/
+.pi
+.pi/
+.windsurf/
+.windsurfrules
+
+# --- Project tooling ---
+# Cocogitto monorepo package changelog (unused; charts/ is ignored by cog)
+.cog/

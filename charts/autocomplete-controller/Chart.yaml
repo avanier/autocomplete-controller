@@ -1,0 +1,20 @@
+apiVersion: v2
+name: autocomplete-controller
+description: >
+  Kubernetes controller that discovers hostnames from Services, Ingresses, and
+  HTTPRoutes and serves a browser OpenSearch provider for address-bar
+  autocomplete.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/avanier/autocomplete-controller
+sources:
+  - https://github.com/avanier/autocomplete-controller
+keywords:
+  - opensearch
+  - autocomplete
+  - kubernetes
+  - controller
+maintainers:
+  - name: avanier
+    url: https://github.com/avanier

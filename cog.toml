@@ -1,0 +1,56 @@
+#:schema https://docs.cocogitto.io/cog-schema.json
+
+tag_prefix = "v"
+from_latest_tag = true
+ignore_merge_commits = true
+ignore_fixup_commits = true
+branch_whitelist = ["main"]
+skip_ci = "[skip ci]"
+
+# Chart releases are independent of app semver. Path filtering requires a
+# monorepo package; chart-only commits then produce no package bump and cog
+# exits without tagging. Keep package tags off so we only publish global v* tags.
+generate_mono_repository_global_tag = true
+generate_mono_repository_package_tags = false
+
+scopes = [
+  "ci",
+  "cmd",
+  "config",
+  "controller",
+  "deploy",
+  "deps",
+  "docker",
+  "docs",
+  "httpapi",
+  "index",
+  "logging",
+  "metrics",
+  "mise",
+  "pre-commit",
+  "release",
+  "sources",
+  "version",
+]
+
+[commit_types]
+chore = { omit_from_changelog = true }
+ci = { omit_from_changelog = true }
+test = { omit_from_changelog = true }
+style = { omit_from_changelog = true }
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+owner = "avanier"
+repository = "autocomplete-controller"
+
+# Everything except charts/ drives app versioning and the root changelog.
+[monorepo.packages.autocomplete-controller]
+path = "cmd"
+include = ["**"]
+ignore = ["charts/**"]
+public_api = true
+# Package changelog is required by monorepo mode but unused; keep it out of git.
+changelog_path = ".cog/package-CHANGELOG.md"

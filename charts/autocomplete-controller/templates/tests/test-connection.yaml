@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "autocomplete-controller.fullname" . }}-test-connection"
+  labels:
+    {{- include "autocomplete-controller.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  # Restricted-compatible so Talos PSA warn/audit stays quiet.
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: wget
+      image: busybox:1.37
+      command: ['wget']
+      args: ['-qO-', '{{ include "autocomplete-controller.fullname" . }}:{{ .Values.service.port }}/healthz']
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        capabilities:
+          drop:
+            - ALL
+  restartPolicy: Never

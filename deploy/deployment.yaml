@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autocomplete-controller
+  namespace: autocomplete-system
+  labels:
+    app.kubernetes.io/name: autocomplete-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: autocomplete-controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: autocomplete-controller
+    spec:
+      serviceAccountName: autocomplete-controller
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: controller
+          image: ghcr.io/avanier/autocomplete-controller:latest
+          imagePullPolicy: IfNotPresent
+          args:
+            - --listen-address=:8080
+            - --public-base-url=http://autocomplete.autocomplete-system.svc:8080
+            - --opensearch-short-name=K8s Domains
+            - --log-level=info
+            - --log-format=json
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: autocomplete
+  namespace: autocomplete-system
+  labels:
+    app.kubernetes.io/name: autocomplete-controller
+spec:
+  selector:
+    app.kubernetes.io/name: autocomplete-controller
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

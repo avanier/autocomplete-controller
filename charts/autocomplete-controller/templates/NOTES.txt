@@ -1,0 +1,28 @@
+Autocomplete Controller is installed in namespace {{ .Release.Namespace }}.
+
+OpenSearch description document:
+{{- if .Values.httpRoute.enabled }}
+{{- if .Values.httpRoute.hostnames }}
+  https://{{ .Values.httpRoute.hostnames | first }}/opensearch.xml
+{{- else }}
+  (configure httpRoute.hostnames, then use https://<hostname>/opensearch.xml)
+{{- end }}
+{{- else if .Values.ingress.enabled }}
+{{- range $host := .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}/opensearch.xml
+{{- end }}
+{{- else if contains "NodePort" .Values.service.type }}
+  export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "autocomplete-controller.fullname" . }})
+  export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+  echo http://$NODE_IP:$NODE_PORT/opensearch.xml
+{{- else if contains "LoadBalancer" .Values.service.type }}
+  NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+  export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "autocomplete-controller.fullname" . }} --template "{{"{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}"}}")
+  echo http://$SERVICE_IP:{{ .Values.service.port }}/opensearch.xml
+{{- else if contains "ClusterIP" .Values.service.type }}
+  kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "autocomplete-controller.fullname" . }} 8080:{{ .Values.service.port }}
+  Then open http://127.0.0.1:8080/opensearch.xml
+{{- end }}
+
+Public base URL used in templates: {{ include "autocomplete-controller.publicBaseURL" . }}
+Add that OpenSearch endpoint as a browser search engine.
