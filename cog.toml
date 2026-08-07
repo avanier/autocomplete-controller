@@ -48,9 +48,14 @@ remote = "github.com"
 owner = "avanier"
 repository = "autocomplete-controller"
 
-# App code (cmd + internal) drives versioning; charts/ are independent.
+# App code and image/release tooling drive versioning; charts/ are independent.
 [monorepo.packages.autocomplete-controller]
 path = "."
-include = ["cmd/**", "internal/**"]
+include = [
+  "cmd/**",
+  "internal/**",
+  "mise.toml",
+  ".github/workflows/release.yml",
+]
 ignore = ["charts/**"]
 public_api = true
