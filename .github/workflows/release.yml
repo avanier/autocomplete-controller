@@ -121,10 +121,11 @@ jobs:
           VERSION_TAG="${TAG#v}"
           MAJOR_MINOR="$(printf '%s\n' "${VERSION_TAG}" | cut -d. -f1-2)"
 
+          # IMAGE_TAG must be set before `mise run` (mise.toml only defaults it).
+          export IMAGE_TAG="${VERSION_TAG}"
           export VERSION="${TAG}"
           export REVISION="$(git rev-parse HEAD)"
           export BUILDTIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          export IMAGE_TAG="${VERSION_TAG}"
 
           mise run image
 
