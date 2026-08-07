@@ -6,6 +6,8 @@ ignore_merge_commits = true
 ignore_fixup_commits = true
 branch_whitelist = ["main"]
 skip_ci = "[skip ci]"
+# Release notes come from `cog changelog` at publish time; do not commit CHANGELOG.md.
+disable_changelog = true
 
 # Chart releases are independent of app semver. Path filtering requires a
 # monorepo package; chart-only commits then produce no package bump and cog
@@ -39,8 +41,8 @@ ci = { omit_from_changelog = true }
 test = { omit_from_changelog = true }
 style = { omit_from_changelog = true }
 
+# Used by `cog changelog` for GitHub release notes (not written on bump).
 [changelog]
-path = "CHANGELOG.md"
 template = "remote"
 remote = "github.com"
 owner = "avanier"
@@ -52,5 +54,3 @@ path = "."
 include = ["cmd/**", "internal/**"]
 ignore = ["charts/**"]
 public_api = true
-# Package changelog is required by monorepo mode but unused; keep it out of git.
-changelog_path = ".cog/package-CHANGELOG.md"

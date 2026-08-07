@@ -41,8 +41,8 @@ Commit messages must follow
 
 [cocogitto](https://docs.cocogitto.io/) runs on pushes to `main` (after tests)
 via GitHub Actions. Versions and GitHub Releases are derived from conventional
-commits (`fix` → patch, `feat` → minor, `BREAKING CHANGE` → major).
-`CHANGELOG.md` is updated and tagged as `vX.Y.Z`.
+commits (`fix` → patch, `feat` → minor, `BREAKING CHANGE` → major). Tags are
+`vX.Y.Z`; release notes are generated at publish time (no committed changelog).
 
 Local dry-run (needs commit history / tags):
 
