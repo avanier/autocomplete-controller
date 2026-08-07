@@ -52,15 +52,21 @@ mise run release
 
 ## HTTP API
 
-| Path                   | Description                                         |
-| ---------------------- | --------------------------------------------------- |
-| `/opensearch.xml`      | OpenSearch description document                     |
-| `/suggest?q=`          | Suggestions JSON (`application/x-suggestions+json`) |
-| `/search?q=`           | Redirect to `https://{matched-host}`                |
-| `/metrics`             | Prometheus metrics (VictoriaMetrics)                |
-| `/healthz` / `/readyz` | Liveness / readiness                                |
+| Path                   | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
+| `/`                    | HTML landing page with OpenSearch discovery `<link>` |
+| `/opensearch.xml`      | OpenSearch description document                      |
+| `/suggest?q=`          | Suggestions JSON (`application/x-suggestions+json`)  |
+| `/search?q=`           | Redirect to `https://{matched-host}`                 |
+| `/metrics`             | Prometheus metrics (VictoriaMetrics)                 |
+| `/healthz` / `/readyz` | Liveness / readiness                                 |
 
-Add the OpenSearch endpoint as a browser search engine using `/opensearch.xml`.
+**Firefox:** add `/opensearch.xml` as a search engine.
+
+**Brave / Chromium:** do not add the engine manually (no Suggestions URL in the
+UI). Open `/` so the browser can discover OpenSearch (including suggestions),
+then set it as the default search engine if you want omnibox suggestions. Enable
+**Settings → Privacy → Autocomplete searches and URLs**.
 
 ## Deploy
 

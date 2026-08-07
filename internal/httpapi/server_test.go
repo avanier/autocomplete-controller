@@ -56,6 +56,31 @@ func TestSuggestAndOpenSearch(t *testing.T) {
 		}
 	})
 
+	t.Run("index discovery page", func(t *testing.T) {
+		req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/", nil)
+		rr := httptest.NewRecorder()
+		srv.Handler().ServeHTTP(rr, req)
+		if rr.Code != http.StatusOK {
+			t.Fatalf("status=%d", rr.Code)
+		}
+		body := rr.Body.String()
+		if !strings.Contains(rr.Header().Get("Content-Type"), "text/html") {
+			t.Fatalf("content-type=%q", rr.Header().Get("Content-Type"))
+		}
+		if !strings.Contains(body, `rel="search"`) {
+			t.Fatalf("missing rel=search: %s", body)
+		}
+		if !strings.Contains(body, `type="application/opensearchdescription+xml"`) {
+			t.Fatalf("missing opensearch type: %s", body)
+		}
+		if !strings.Contains(body, `href="https://autocomplete.example.com/opensearch.xml"`) {
+			t.Fatalf("missing opensearch href: %s", body)
+		}
+		if !strings.Contains(body, `title="K8s Domains"`) {
+			t.Fatalf("missing title: %s", body)
+		}
+	})
+
 	t.Run("opensearch.xml", func(t *testing.T) {
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/opensearch.xml", nil)
 		rr := httptest.NewRecorder()

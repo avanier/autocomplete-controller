@@ -46,10 +46,10 @@ remote = "github.com"
 owner = "avanier"
 repository = "autocomplete-controller"
 
-# Everything except charts/ drives app versioning and the root changelog.
+# App code (cmd + internal) drives versioning; charts/ are independent.
 [monorepo.packages.autocomplete-controller]
-path = "cmd"
-include = ["**"]
+path = "."
+include = ["cmd/**", "internal/**"]
 ignore = ["charts/**"]
 public_api = true
 # Package changelog is required by monorepo mode but unused; keep it out of git.

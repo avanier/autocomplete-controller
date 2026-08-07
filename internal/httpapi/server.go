@@ -52,6 +52,7 @@ func New(idx *index.Index, opts Options, logger zerolog.Logger) *Server {
 	}
 
 	s := &Server{idx: idx, opts: opts, logger: logger, mux: http.NewServeMux()}
+	s.mux.HandleFunc("GET /{$}", s.handleIndex)
 	s.mux.HandleFunc("GET /opensearch.xml", s.handleOpenSearch)
 	s.mux.HandleFunc("GET /suggest", s.handleSuggest)
 	s.mux.HandleFunc("GET /search", s.handleSearch)
@@ -64,6 +65,37 @@ func New(idx *index.Index, opts Options, logger zerolog.Logger) *Server {
 // Handler returns the root HTTP handler.
 func (s *Server) Handler() http.Handler {
 	return s.mux
+}
+
+func (s *Server) handleIndex(w http.ResponseWriter, _ *http.Request) {
+	base := strings.TrimRight(s.opts.PublicBaseURL, "/")
+	name := html.EscapeString(s.opts.OpenSearchShortName)
+	desc := html.EscapeString(s.opts.OpenSearchDescription)
+	osd := html.EscapeString(base + "/opensearch.xml")
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = fmt.Fprintf(w, `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>%s</title>
+  <meta name="description" content="%s">
+  <link rel="search"
+        type="application/opensearchdescription+xml"
+        title="%s"
+        href="%s">
+</head>
+<body>
+  <h1>%s</h1>
+  <p>%s</p>
+  <p>OpenSearch: <a href="%s">%s</a></p>
+  <p>Visit this page in Chromium-based browsers (e.g. Brave) so the engine can be
+  discovered with suggestions enabled, then set it as the default search engine
+  if you want address-bar suggestions.</p>
+</body>
+</html>
+`, name, desc, name, osd, name, desc, osd, osd)
 }
 
 func (s *Server) handleHealthz(w http.ResponseWriter, _ *http.Request) {

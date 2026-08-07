@@ -26,3 +26,7 @@ OpenSearch description document:
 
 Public base URL used in templates: {{ include "autocomplete-controller.publicBaseURL" . }}
 Add that OpenSearch endpoint as a browser search engine.
+
+Brave / Chromium: open {{ include "autocomplete-controller.publicBaseURL" . }}/
+so the browser can discover OpenSearch with suggestions (do not add the engine
+manually in settings).
