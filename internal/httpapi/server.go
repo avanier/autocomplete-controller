@@ -90,9 +90,11 @@ func (s *Server) handleIndex(w http.ResponseWriter, _ *http.Request) {
   <h1>%s</h1>
   <p>%s</p>
   <p>OpenSearch: <a href="%s">%s</a></p>
-  <p>Visit this page in Chromium-based browsers (e.g. Brave) so the engine can be
-  discovered with suggestions enabled, then set it as the default search engine
-  if you want address-bar suggestions.</p>
+  <p>Visit this page in Chromium-based browsers (e.g. Brave/Chrome) so the engine
+  can be discovered with suggestions, then enable it as site search (a keyword
+  alias is enough; it does not need to be the default search engine). Turn on
+  search suggestions in the browser (Brave: Improve search suggestions;
+  Chrome: Autocomplete searches and URLs).</p>
 </body>
 </html>
 `, name, desc, name, osd, name, desc, osd, osd)

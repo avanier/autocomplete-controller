@@ -25,8 +25,12 @@ OpenSearch description document:
 {{- end }}
 
 Public base URL used in templates: {{ include "autocomplete-controller.publicBaseURL" . }}
-Add that OpenSearch endpoint as a browser search engine.
+
+Firefox: add the OpenSearch endpoint above as a search engine.
 
 Brave / Chromium: open {{ include "autocomplete-controller.publicBaseURL" . }}/
 so the browser can discover OpenSearch with suggestions (do not add the engine
-manually in settings).
+manually). Enable it as site search (keyword/alias is fine); it does not need to
+be the default search engine. Turn on search suggestions:
+  Brave: Settings → Search engine → Improve search suggestions
+  Chrome: Autocomplete searches and URLs (under Sync / Google services)
