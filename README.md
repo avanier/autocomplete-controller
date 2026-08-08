@@ -65,8 +65,15 @@ mise run release
 
 **Brave / Chromium:** do not add the engine manually (no Suggestions URL in the
 UI). Open `/` so the browser can discover OpenSearch (including suggestions),
-then set it as the default search engine if you want omnibox suggestions. Enable
-**Settings → Privacy → Autocomplete searches and URLs**.
+then enable it as a **site search** engine (assign a keyword/alias if you like).
+Omnibox suggestions work in site-search / keyword mode; you do not need to make
+it the default search engine.
+
+Also enable search suggestions in the browser:
+
+- **Brave:** Settings → Search engine → **Improve search suggestions**
+- **Chrome:** Settings → Sync and Google services → **Autocomplete searches and
+  URLs** (wording varies by version)
 
 ## Deploy
 
