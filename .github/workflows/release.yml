@@ -106,7 +106,8 @@ jobs:
       - name: Install podman
         run: |
           sudo apt-get update
-          sudo apt-get install -y podman qemu-user-static
+          # Ubuntu 26.04 turned qemu-user-static into a virtual package.
+          sudo apt-get install -y podman qemu-user-binfmt
 
       - name: Log in to GHCR
         run: |
