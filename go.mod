@@ -7,7 +7,7 @@ require (
 	github.com/hbollon/go-edlib v1.7.0
 	github.com/rs/zerolog v1.35.1
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	k8s.io/api v0.36.3
 	k8s.io/apimachinery v0.36.3
