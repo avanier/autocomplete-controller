@@ -3,7 +3,7 @@ module github.com/avanier/autocomplete-controller
 go 1.27.5
 
 require (
-	github.com/VictoriaMetrics/metrics v1.44.1
+	github.com/VictoriaMetrics/metrics v1.45.1
 	github.com/hbollon/go-edlib v1.9.0
 	github.com/rs/zerolog v1.35.1
 	github.com/spf13/cobra v1.10.2
