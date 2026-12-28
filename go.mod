@@ -1,6 +1,6 @@
 module github.com/avanier/autocomplete-controller
 
-go 1.26.12
+go 1.27.5
 
 require (
 	github.com/VictoriaMetrics/metrics v1.44.1
