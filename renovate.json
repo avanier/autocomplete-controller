@@ -32,6 +32,17 @@
       "automerge": true
     },
     {
+      "description": "Group patch updates from the same dependency file",
+      "matchUpdateTypes": ["patch"],
+      "groupName": "{{packageFile}} patches"
+    },
+    {
+      "description": "Keep GitHub Action patches together across workflow files",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "GitHub Actions patches"
+    },
+    {
       "description": "Go modules ship in the image, so their updates must trigger a release",
       "matchManagers": ["gomod"],
       "semanticCommitType": "fix",
