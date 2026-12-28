@@ -48,12 +48,16 @@ remote = "github.com"
 owner = "avanier"
 repository = "autocomplete-controller"
 
-# App code and image/release tooling drive versioning; charts/ are independent.
+# App code, dependencies and image/release tooling drive versioning; charts/ are
+# independent.
 [monorepo.packages.autocomplete-controller]
 path = "."
 include = [
   "cmd/**",
   "internal/**",
+  "go.mod",
+  "go.sum",
+  "Dockerfile",
   "mise.toml",
   ".github/workflows/release.yml",
 ]
