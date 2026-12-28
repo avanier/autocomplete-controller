@@ -11,6 +11,7 @@
   "internalChecksFilter": "strict",
   "separateMinorPatch": true,
   "platformAutomerge": false,
+  "platformCommit": "disabled",
   "automergeStrategy": "squash",
   "postUpdateOptions": ["gomodTidy"],
   "osvVulnerabilityAlerts": true,
