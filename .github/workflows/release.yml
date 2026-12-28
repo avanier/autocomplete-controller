@@ -50,21 +50,37 @@ jobs:
         id: check
         run: |
           set -euo pipefail
-          # Monorepo dry-run may print package lines then the global tag; take the last line.
-          # Chart-only changes match no package paths and print "No conventional commits...".
-          if OUTPUT="$(cog bump --dry-run --auto 2>/dev/null)"; then
-            if printf '%s\n' "${OUTPUT}" | grep -q 'No conventional commits found'; then
-              echo "should_release=false" >> "$GITHUB_OUTPUT"
-              echo "No releasable commits for versioned paths (charts/ is ignored)"
-            else
-              VERSION="$(printf '%s\n' "${OUTPUT}" | tail -n1)"
-              echo "should_release=true" >> "$GITHUB_OUTPUT"
-              echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-              echo "Next version: ${VERSION}"
-            fi
-          else
+          # Package tags are disabled, so monorepo dry-run always exits 0 and
+          # prints a package line plus the global tag. The last line is the
+          # candidate global tag: a new version when a bump is due, or the
+          # current tag when only non-bumping commits landed.
+          CURRENT="$(git describe --tags --match 'v[0-9]*' --abbrev=0)"
+          OUTPUT="$(cog bump --dry-run --auto)"
+          printf '%s\n' "${OUTPUT}"
+
+          if printf '%s\n' "${OUTPUT}" | grep -q 'No conventional commits found'; then
             echo "should_release=false" >> "$GITHUB_OUTPUT"
-            echo "No releasable conventional commits since last tag"
+            echo "No releasable commits for versioned paths (charts/ is ignored)"
+            exit 0
+          fi
+
+          VERSION="$(printf '%s\n' "${OUTPUT}" | tail -n1)"
+          case "${VERSION}" in
+            v*) ;;
+            *)
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+              echo "Dry-run did not propose a v* tag (got '${VERSION}')"
+              exit 0
+              ;;
+          esac
+
+          if [ "${VERSION}" = "${CURRENT}" ]; then
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            echo "No version bump since ${CURRENT}"
+          else
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+            echo "Next version: ${VERSION} (current ${CURRENT})"
           fi
 
       - name: Bump version
