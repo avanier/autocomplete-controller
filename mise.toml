@@ -1,9 +1,10 @@
 [tools]
-go = "1.26.5"
+go = "1.26.12"
 pre-commit = "4.6.1"
 golangci-lint = "2.12.2"
 gofumpt = "0.11.0"
 "go:golang.org/x/tools/cmd/goimports" = "v0.41.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
 node = "24"
 cocogitto = "7.0.0"
 
@@ -36,6 +37,10 @@ goimports -w -local github.com/avanier/autocomplete-controller .
 [tasks.lint]
 description = "Run golangci-lint"
 run = "golangci-lint run"
+
+[tasks.vuln]
+description = "Fail on known vulnerabilities reachable from our code"
+run = "govulncheck ./..."
 
 [tasks."pre-commit"]
 description = "Run pre-commit on all files"
