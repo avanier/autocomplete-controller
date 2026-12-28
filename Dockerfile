@@ -10,6 +10,7 @@ ARG BUILDTIME=unknown
 
 WORKDIR /src
 COPY go.mod go.sum ./
+COPY third_party/structured-merge-diff-v6 ./third_party/structured-merge-diff-v6
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
